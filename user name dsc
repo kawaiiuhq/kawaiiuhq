@@ -1,0 +1,24 @@
+import random
+import string
+import pandas as pd
+
+Générer 500 combinaisons de 3 caractères (lettres et chiffres mélangés)
+chars = string.asciiuppercase + string.digits
+usernames = [''.join(random.choices(chars, k=3)) for  in range(500)]
+
+Supprimer les doublons si nécessaire
+usernames = list(set(usernames))
+
+Compléter si besoin pour avoir 500 noms uniques
+while len(usernames) < 500:
+    usernames.append(''.join(random.choices(chars, k=3)))
+
+Convertir en DataFrame pour un affichage propre
+df = pd.DataFrame(usernames, columns=["Nom d'utilisateur 3 caractères"])
+
+Afficher les 10 premiers pour vérification
+print(df.head(10))
+
+Enregistrer dans un fichier CSV
+output_file = "usernames.csv"
+df.to_csv(output_file, index=False, encoding="utf-8")
